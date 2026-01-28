@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WeatherApp</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script type="module" src="script.js"></script>
+</head>
+<body>
+    <div class="container">
+        
+        <header class="header">
+            <div class="logo">WeatherApp</div>
+            
+            <!-- Добавляем кнопку обновления -->
+            <button id="refresh-btn" class="btn-icon" title="Обновить данные">
+                <i class="fas fa-sync-alt"></i>
+            </button>
+            
+            <div class="search-block">
+                <i class="fas fa-search"></i>
+                <input type="text" id="search-input" placeholder="Искать город...">
+                <button id="search-btn"><i class="fas fa-arrow-right"></i></button>
+            </div>
+        </header>
+        
+        <div class="collection-navigation">
+            <div class="nav-btn left">
+                <i class="fas fa-chevron-left"></i>
+            </div>
+            <div class="collection-info">
+                <span id="collection-counter">0/0</span>
+                <button id="manage-collection" class="btn-icon" title="Управление коллекцией">
+                    <i class="fas fa-list"></i>
+                </button>
+            </div>
+            <div class="nav-btn right">
+                <i class="fas fa-chevron-right"></i>
+            </div>
+        </div>
+
+        
+        <main class="weather-block">
+            
+            <section class="left-panel">
+                <div class="current-weather">
+                    <div class="city-info">
+                        <h1 id="city-name">Санкт-Петербург</h1>
+                        <p id="current-date" class="date">Сегодня, 25 мая</p>
+                    </div>
+                    <div class="temp-main">
+                        <div class="temp-large" id="current-temp">18°C</div>
+                        <div class="temp-feels">
+                            <span>Ощущается как</span>
+                            <span id="feels-temp">15°C</span>
+                        </div>
+                    </div>
+                </div>
+                    
+
+                <div class="hourly-forecast">
+                        <h3>Почасовой прогноз</h3>
+                        <div class="hourly-slider" id="hourly-slider">
+                </div>
+                
+                <div class="forecast-days">
+                    
+                    <div class="day-card current">
+                        <p class="day-name">Сегодня</p>
+                        <div class="day-temps">
+                            <span class="min-temp" id="today-min">14°</span>
+                            <div class="temp-bar"></div>
+                            <span class="max-temp" id="today-max">22°</span>
+                        </div>
+                    </div>
+                    <div class="day-card">
+                        <p class="day-name">Ср</p>
+                        <div class="day-temps">
+                            <span class="min-temp">13°</span>
+                            <div class="temp-bar"></div>
+                            <span class="max-temp">20°</span>
+                        </div>
+                    </div>
+                    <div class="day-card">
+                        <p class="day-name">Чт</p>
+                        <div class="day-temps">
+                            <span class="min-temp">12°</span>
+                            <div class="temp-bar"></div>
+                            <span class="max-temp">18°</span>
+                        </div>
+                    </div>
+                    <div class="day-card">
+                        <p class="day-name">Пт</p>
+                        <div class="day-temps">
+                            <span class="min-temp">14°</span>
+                            <div class="temp-bar"></div>
+                            <span class="max-temp">21°</span>
+                        </div>
+                    </div>
+                    <div class="day-card">
+                        <p class="day-name">Сб</p>
+                        <div class="day-temps">
+                            <span class="min-temp">15°</span>
+                            <div class="temp-bar"></div>
+                            <span class="max-temp">23°</span>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+            </section>
+            
+            
+
+            <section class="right-panel">
+                <div class="extra-grid">
+                    <div class="extra-card">
+                        <div class="extra-header">
+                            <i class="fas fa-tint"></i>
+                            <h3>Влажность</h3>
+                        </div>
+                        <p class="extra-value" id="humidity">78%</p>
+                    </div>
+
+                    <div class="extra-card">
+                        <div class="extra-header">
+                            <i class="fas fa-tachometer-alt"></i>
+                            <h3>Давление</h3>
+                        </div>
+                        <p class="extra-value" id="pressure">1013 hPa</p>
+                    </div>
+
+                    <div class="extra-card">
+                        <div class="extra-header">
+                            <i class="fas fa-sun"></i>
+                            <h3>UV индекс</h3>
+                        </div>
+                        <p class="extra-value" id="uv-index">4</p>
+                    </div>
+
+                    <div class="extra-card">
+                        <div class="extra-header">
+                            <i class="fas fa-wind"></i>
+                            <h3>Ветер</h3>
+                        </div>
+                        <p class="extra-value" id="wind-speed">3.5 м/с</p>
+                    </div>
+
+                    <div class="extra-card">
+                        <div class="extra-header">
+                            <i class="fas fa-cloud-rain"></i>
+                            <h3>Осадки</h3>
+                        </div>
+                        <p class="extra-value" id="precipitation">1.2 мм</p>
+                    </div>
+
+                    <div class="extra-card">
+                        <div class="extra-header">
+                            <i class="fas fa-eye"></i>
+                            <h3>Видимость</h3>
+                        </div>
+                        <p class="extra-value" id="visibility">10 км</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <div class="weather-description">
+                <i class="fas fa-cloud-sun" id="weather-icon"></i>
+                <p id="weather-desc">Облачно с прояснениями</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Индикатор загрузки -->
+    <div id="loading-overlay" class="loading-overlay">
+        <div class="loading-spinner">
+            <i class="fas fa-sun fa-spin"></i>
+            <p>Загрузка данных...</p>
+        </div>
+    </div>
+    <div id="geolocation-modal" class="geolocation-modal">
+    <div class="geolocation-modal-content">
+        <div class="geolocation-modal-header">
+            <i class="fas fa-map-marker-alt"></i>
+            <h3>Доступ к геолокации отклонен</h3>
+        </div>
+        <div class="geolocation-modal-body">
+            <p>Для определения вашего местоположения нужен доступ к геолокации.</p>
+            <p>Пожалуйста, выберите город из списка или введите его вручную:</p>
+            
+            <div class="autocomplete-container">
+                <input type="text" id="geo-search-input" placeholder="Начните вводить название города...">
+                <div class="autocomplete-list" id="geo-autocomplete-list"></div>
+            </div>
+            
+            <div class="popular-cities">
+                <h4>Популярные города:</h4>
+                <div class="popular-cities-list">
+                    <button class="city-btn" data-city="Москва" data-country="RU">Москва</button>
+                    <button class="city-btn" data-city="Санкт-Петербург" data-country="RU">Санкт-Петербург</button>
+                    <button class="city-btn" data-city="Новосибирск" data-country="RU">Новосибирск</button>
+                    <button class="city-btn" data-city="Екатеринбург" data-country="RU">Екатеринбург</button>
+                    <button class="city-btn" data-city="Казань" data-country="RU">Казань</button>
+                </div>
+            </div>
+        </div>
+        <div class="geolocation-modal-actions">
+            <button id="geo-use-current" class="btn btn-primary">
+                <i class="fas fa-sync-alt"></i> Попробовать снова
+            </button>
+            <button id="geo-close" class="btn btn-outline">
+                <i class="fas fa-times"></i> Закрыть
+            </button>
+        </div>
+    </div>
+</div>
+</body>
+</html>
